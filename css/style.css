@@ -630,6 +630,15 @@ main,
     border-color: #3d3d3a;
 }
 
+/* Projet plus gros : prend toute la largeur */
+.card-wide {
+    grid-column: 1 / -1;
+}
+
+.card-wide p {
+    max-width: 44rem;
+}
+
 .card h4 {
     font-size: 1.35rem;
     font-weight: 700;
