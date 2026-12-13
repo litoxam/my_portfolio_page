@@ -24,6 +24,7 @@
 
     height:auto;
     animation:photo_about_arrivee 2s ease;
+    transition: opacity 1s ease;
 
 }
 

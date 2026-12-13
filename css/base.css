@@ -15,7 +15,7 @@ body{
     background-image:
         linear-gradient(rgba(255,255,255,.5), rgba(231,231,231,.5)),
         url("../assets/background.jpg");
-
+    background-color: black;
     background-size:cover;
     background-position:center;
     background-repeat:no-repeat;
@@ -27,4 +27,12 @@ main{
     flex:1;
     display:flex;
 
+}
+
+@view-transition{
+    navigation: auto;
+}
+
+::view-transition-group(root){
+    animation-duration: 1s;
 }
