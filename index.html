@@ -15,137 +15,52 @@
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="preload" href="./assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Signale que le JS est actif. Sans JS, tout s'affiche en une page classique. -->
+    <script>document.documentElement.classList.add("js");</script>
+
     <link rel="stylesheet" href="./css/style.css">
     <script src="./js/main.js" defer></script>
 </head>
 
 <body>
 
-<a class="skip-link" href="#main">Aller au contenu</a>
+<!-- Fond animé qui réagit à la souris et au clic -->
+<canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
 
-<!-- ================= NAVIGATION ================= -->
-<header class="site-header">
-    <nav class="nav" aria-label="Navigation principale">
-        <a class="nav-logo" href="#top" aria-label="Lito, retour en haut">
-            <img src="./assets/img/lito-logo.png" alt="LITO" width="295" height="81">
-        </a>
+<!-- =========================================================
+     LA SCÈNE : toi au centre, les formes en orbite autour
+     ========================================================= -->
+<main class="scene" id="scene">
 
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#apropos">À propos</a></li>
-            <li><a href="#projets">Projets</a></li>
-            <li><a href="#stack">Stack</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+    <div class="core" id="core">
+        <div class="core-visual" id="core-visual">
+            <div class="frame frame-hero">
+                <img src="./assets/img/lito-hero.webp" alt="Maxime Bernier, souriant, assis" width="850" height="1100">
+            </div>
+        </div>
 
-        <a class="btn btn-light btn-small nav-cv" href="./assets/Maxime-BERNIER-Dev-Full-Stack-Java-2026.pdf" download="Maxime BERNIER - CV.pdf">Mon CV</a>
-
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu">
-            <span></span><span></span>
-        </button>
-    </nav>
-</header>
-
-<main id="main">
-
-    <!-- ================= HERO ================= -->
-    <section class="hero" id="top">
-        <div class="hero-text">
+        <div class="core-text">
             <p class="status"><span class="status-dot" aria-hidden="true"></span>En recherche d'alternance</p>
 
-            <h1 class="hero-title">
+            <h1 class="core-title" id="core-title">
                 <span class="line"><span>Salut,</span></span>
                 <span class="line"><span>moi c'est</span></span>
                 <span class="line"><span>Lito<span class="dot">.</span></span></span>
             </h1>
 
-            <p class="hero-lead">
-                Développeur Full Stack en formation à la Holberton School.
-                J'ai conçu, codé et publié <strong>meloDrop</strong>, une appli de découverte musicale
-                disponible sur iPhone et Android.
-            </p>
-
-            <div class="hero-actions">
-                <a class="btn btn-light" href="#projets">Voir mes projets</a>
-                <a class="btn btn-ghost" href="./assets/Maxime-BERNIER-Dev-Full-Stack-Java-2026.pdf" download="Maxime BERNIER - CV.pdf">Télécharger mon CV</a>
-            </div>
+            <p class="core-sub">Développeur Full Stack</p>
         </div>
+    </div>
 
-        <div class="hero-visual">
-            <div class="frame frame-hero">
-                <img src="./assets/img/lito-hero.webp" alt="Maxime Bernier, souriant, assis" width="850" height="1100">
-            </div>
-
-            <a class="song" href="https://www.youtube.com/watch?v=5qF_qbaWt3Q" target="_blank" rel="noopener">
-                    <span class="song-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-                    </span>
-                Ma chanson préférée
-            </a>
-        </div>
-    </section>
-
-    <!-- ================= À PROPOS ================= -->
-    <section class="section about" id="apropos">
-        <div class="about-visual">
-            <div class="frame frame-about">
-                <img src="./assets/img/lito-about.webp" alt="Portrait de Maxime Bernier" width="623" height="1000" loading="lazy">
-            </div>
-        </div>
-
-        <div class="about-text">
-            <h2 class="section-title">À propos<span class="dot">.</span></h2>
-
-            <p>
-                Moi, c'est <strong>Maxime Bernier</strong>, alias Lito. J'ai 29 ans et je suis développeur
-                en formation à la Holberton School, cohorte C29.
-            </p>
-            <p>
-                J'ai découvert la programmation au lycée, en spécialité ISN. J'ai ensuite travaillé dans
-                l'Éducation nationale, avant de me reconvertir dans le développement.
-            </p>
-            <p>
-                Mon projet de fin de première année, meloDrop, est devenu une vraie appli : je l'ai menée seul,
-                du serveur jusqu'aux stores, en avançant au rythme des retours de ses testeurs.
-            </p>
-
-            <dl class="facts">
-                <div>
-                    <dt>Formation</dt>
-                    <dd>Holberton School, titre RNCP niveau 5 Développeur Web et Web Mobile</dd>
-                </div>
-                <div>
-                    <dt>Je cherche</dt>
-                    <dd>Une alternance en développement Full Stack</dd>
-                </div>
-                <div>
-                    <dt>En dehors du code</dt>
-                    <dd>Jeux vidéo, musique, casse-tête et séries</dd>
-                </div>
-            </dl>
-
-            <a class="btn btn-light" href="#contact">Me contacter</a>
-        </div>
-    </section>
-
-    <!-- ================= PROJETS ================= -->
-    <section class="section projects" id="projets">
-        <h2 class="section-title">Projets<span class="dot">.</span></h2>
-
-        <!-- Projet principal -->
-        <article class="feature">
-            <div class="feature-visual" aria-hidden="true">
-                <div class="halo halo-1"></div>
-                <div class="halo halo-2"></div>
-                <img class="phone phone-left" src="./assets/img/melodrop-profil.webp" alt="" width="348" height="730" loading="lazy">
-                <img class="phone phone-center" src="./assets/img/melodrop-discover.webp" alt="" width="348" height="730" loading="lazy">
-                <img class="phone phone-right" src="./assets/img/melodrop-actu.webp" alt="" width="400" height="839" loading="lazy">
-            </div>
-
-            <div class="feature-text">
-                <h3 class="feature-title">
+    <!-- Les formes. Le JS les place sur l'orbite et dessine leur contour. -->
+    <nav class="orbit" id="orbit" aria-label="Parties du portfolio">
+        <a class="sat sat-melodrop" href="#melodrop" data-shape="square" data-size="172" data-round="18">
+            <span class="sat-shape" aria-hidden="true"></span>
+            <span class="sat-label">
                     <svg class="drop" viewBox="12 4 96 96" aria-hidden="true">
-                        <defs><clipPath id="drop-clip"><path d="M60 6C60 6 28 44 28 66a32 32 0 0 0 64 0C92 44 60 6 60 6Z"/></clipPath></defs>
-                        <g clip-path="url(#drop-clip)">
+                        <defs><clipPath id="drop-clip-sat"><path d="M60 6C60 6 28 44 28 66a32 32 0 0 0 64 0C92 44 60 6 60 6Z"/></clipPath></defs>
+                        <g clip-path="url(#drop-clip-sat)">
                             <rect x="20" y="0" width="80" height="36" fill="#ffa3c8"/>
                             <rect x="20" y="38.5" width="80" height="13.5" fill="#ffb48c"/>
                             <rect x="20" y="54.5" width="80" height="13.5" fill="#ffe28f"/>
@@ -154,156 +69,303 @@
                         </g>
                     </svg>
                     meloDrop
-                </h3>
+                    <small>Mon appli</small>
+                </span>
+        </a>
 
-                <p class="feature-lead">
-                    Une chanson par jour, choisie par quelqu'un, pas par un algorithme. Chacun dépose un son,
-                    les autres le découvrent en swipant, puis gardent ceux qui leur plaisent.
-                </p>
+        <a class="sat" href="#projets" data-shape="diamond" data-size="150">
+            <span class="sat-shape" aria-hidden="true"></span>
+            <span class="sat-label">Projets<small>De formation</small></span>
+        </a>
 
-                <ul class="feature-points">
-                    <li>Une API en Python avec FastAPI et MySQL, hébergée sur mon propre serveur avec Docker et Nginx.</li>
-                    <li>Une première appli Android en Kotlin, puis une version React Native publiée sur l'App Store et Google Play.</li>
-                    <li>Un tableau de bord d'administration, des badges, des notifications et des mises à jour à distance.</li>
-                    <li>15 versions en 17 jours après la première sortie, portées par une quarantaine de testeurs.</li>
-                </ul>
+        <a class="sat" href="#stack" data-shape="grid" data-size="138">
+            <span class="sat-shape" aria-hidden="true"></span>
+            <span class="sat-label">Stack<small>Mes outils</small></span>
+        </a>
 
-                <ul class="tags" aria-label="Technologies utilisées">
-                    <li>FastAPI</li><li>MySQL</li><li>Alembic</li><li>Docker</li><li>Nginx</li>
-                    <li>React Native</li><li>TypeScript</li><li>Expo</li><li>Kotlin</li>
-                </ul>
+        <a class="sat sat-song" href="https://www.youtube.com/watch?v=5qF_qbaWt3Q" target="_blank" rel="noopener" data-shape="square" data-size="68" data-zoom="false" aria-label="Ma chanson préférée, sur YouTube">
+            <span class="sat-shape" aria-hidden="true"></span>
+            <span class="sat-label">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+                </span>
+            <span class="sat-tip" aria-hidden="true">Ma chanson préférée</span>
+        </a>
 
-                <div class="feature-links">
-                    <a class="btn btn-light btn-small" href="https://melodrop-app.com" target="_blank" rel="noopener">Voir le site</a>
-                    <a class="btn btn-ghost btn-small" href="https://apps.apple.com/app/id6842456894" target="_blank" rel="noopener">App Store</a>
-                    <a class="btn btn-ghost btn-small" href="https://play.google.com/store/apps/details?id=com.app.melodrop" target="_blank" rel="noopener">Google Play</a>
-                    <a class="btn btn-ghost btn-small" href="https://www.youtube.com/watch?v=D7tE25X23Eg" target="_blank" rel="noopener">La vidéo</a>
-                </div>
+        <a class="sat sat-contact" href="#contact" data-shape="triangle" data-size="150">
+            <span class="sat-shape" aria-hidden="true"></span>
+            <span class="sat-label">Contact<small>M'écrire</small></span>
+        </a>
 
-                <p class="feature-note">Code source privé, que je peux présenter en entretien.</p>
-            </div>
-        </article>
+        <a class="sat" href="#cv" data-shape="doc" data-size="140" data-ratio="0.78">
+            <span class="sat-shape" aria-hidden="true"></span>
+            <span class="sat-label">CV<small>À lire</small></span>
+        </a>
 
-        <!-- Autres projets -->
-        <h3 class="sub-title">Projets de formation</h3>
+        <a class="sat" href="#apropos" data-shape="hexagon" data-size="150">
+            <span class="sat-shape" aria-hidden="true"></span>
+            <span class="sat-label">À propos<small>Qui je suis</small></span>
+        </a>
+    </nav>
 
-        <div class="cards">
-            <article class="card card-wide">
-                <h4>HBntory</h4>
-                <p>
-                    Une plateforme pour une chaîne de magasins fictive. Les visiteurs posent leurs questions
-                    à un chat, qui passe par un serveur MCP pour retrouver les stocks dans la base de données.
-                </p>
-                <ul class="tags"><li>Python</li><li>MCP</li><li>Chat IA</li></ul>
-                <!-- Remplacer par le lien du dépôt -->
-                <a class="card-link" href="https://github.com/Litoxam" target="_blank" rel="noopener">Voir sur GitHub</a>
-            </article>
-
-            <article class="card">
-                <h4>Simple Shell</h4>
-                <p>Un interpréteur de commandes UNIX écrit en C : il lit la ligne tapée, cherche la commande dans le PATH et l'exécute.</p>
-                <ul class="tags"><li>C</li><li>Linux</li></ul>
-                <!-- Remplacer par le lien du dépôt -->
-                <a class="card-link" href="https://github.com/Litoxam" target="_blank" rel="noopener">Voir sur GitHub</a>
-            </article>
-
-            <article class="card">
-                <h4>printf</h4>
-                <p>Une réécriture de la fonction printf de la bibliothèque standard du C, avec la gestion des formats.</p>
-                <ul class="tags"><li>C</li></ul>
-                <!-- Remplacer par le lien du dépôt -->
-                <a class="card-link" href="https://github.com/Litoxam" target="_blank" rel="noopener">Voir sur GitHub</a>
-            </article>
-        </div>
-    </section>
-
-    <!-- ================= STACK ================= -->
-    <section class="section stack" id="stack">
-        <h2 class="section-title">Ma stack<span class="dot">.</span></h2>
-
-        <div class="stack-grid">
-            <div class="stack-cell">
-                <h3>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="6" rx="1.5"/><rect x="3.5" y="14" width="17" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>
-                    Back-end
-                </h3>
-                <p>Python, FastAPI, SQLAlchemy, Alembic, C</p>
-            </div>
-
-            <div class="stack-cell">
-                <h3>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-                    Mobile
-                </h3>
-                <p>React Native, Expo, TypeScript, Kotlin, Jetpack Compose</p>
-            </div>
-
-            <div class="stack-cell">
-                <h3>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></svg>
-                    Données et serveur
-                </h3>
-                <p>MySQL, SQLite, Docker, Nginx, Linux</p>
-            </div>
-
-            <div class="stack-cell">
-                <h3>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M16.5 14.5l2 2 3.5-4"/></svg>
-                    Outils
-                </h3>
-                <p>Git, GitHub, Android Studio, PyCharm</p>
-            </div>
-        </div>
-
-        <p class="stack-now">En ce moment, j'apprends <strong>Java</strong>.</p>
-    </section>
-
-    <!-- ================= CONTACT ================= -->
-    <section class="section contact" id="contact">
-        <div class="contact-intro">
-            <h2 class="section-title">Contact<span class="dot">.</span></h2>
-            <p>
-                Vous cherchez un alternant en développement Full Stack ?
-                Écrivez-moi, je vous réponds.
-            </p>
-
-            <ul class="contact-list">
-                <li><span>E-mail</span><a href="mailto:litobernier@gmail.com">litobernier@gmail.com</a></li>
-                <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/maxime-bernier-dev/" target="_blank" rel="noopener">maxime-bernier-dev</a></li>
-                <li><span>GitHub</span><a href="https://github.com/Litoxam" target="_blank" rel="noopener">Litoxam</a></li>
-                <li><span>Medium</span><a href="https://medium.com/@litoxam" target="_blank" rel="noopener">@litoxam</a></li>
-            </ul>
-        </div>
-
-        <form class="contact-form" id="contact-form" novalidate>
-            <label>
-                <span>Votre nom</span>
-                <input type="text" name="name" autocomplete="name" required>
-            </label>
-            <label>
-                <span>Votre e-mail</span>
-                <input type="email" name="email" autocomplete="email" required>
-            </label>
-            <label>
-                <span>Votre message</span>
-                <textarea name="message" rows="5" required></textarea>
-            </label>
-
-            <p class="form-error" id="form-error" role="alert" hidden></p>
-
-            <button class="btn btn-light" type="submit">Envoyer le message</button>
-            <p class="form-hint">Le message s'ouvre dans votre messagerie, prêt à partir.</p>
-        </form>
-    </section>
-
+    <div class="scene-foot">
+        <img src="./assets/img/lito-logo.png" alt="LITO" width="295" height="81">
+        <p class="hint" id="hint">Cliquez sur une forme pour l'ouvrir</p>
+        <p class="copyright">© <span id="year">2026</span> Maxime Bernier</p>
+    </div>
 </main>
 
-<!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-    <img src="./assets/img/lito-logo.png" alt="LITO" width="295" height="81" loading="lazy">
-    <p>© <span id="year">2026</span> Maxime Bernier</p>
-    <a href="#top">Retour en haut</a>
-</footer>
+
+<!-- =========================================================
+     LES PANNEAUX : une forme cliquée s'agrandit en plein écran
+     ========================================================= -->
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" hidden>
+    <div class="zoom-bar">
+        <img src="./assets/img/lito-logo.png" alt="" width="295" height="81">
+        <button class="zoom-close" id="zoom-close" type="button" aria-label="Fermer et revenir aux formes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+
+    <div class="zoom-scroll" id="zoom-scroll">
+
+        <!-- ================= À PROPOS ================= -->
+        <section class="panel about" id="apropos" data-title="À propos">
+            <div class="about-visual">
+                <div class="frame frame-about">
+                    <img src="./assets/img/lito-about.webp" alt="Portrait de Maxime Bernier" width="623" height="1000" loading="lazy">
+                </div>
+            </div>
+
+            <div class="about-text">
+                <h2 class="section-title">À propos<span class="dot">.</span></h2>
+
+                <p>
+                    Moi, c'est <strong>Maxime Bernier</strong>, alias Lito. J'ai 29 ans et je suis développeur
+                    en formation à la Holberton School, cohorte C29.
+                </p>
+                <p>
+                    J'ai découvert la programmation au lycée, en spécialité ISN. J'ai ensuite travaillé dans
+                    l'Éducation nationale, avant de me reconvertir dans le développement.
+                </p>
+                <p>
+                    Mon projet de fin de première année, meloDrop, est devenu une vraie appli : je l'ai menée seul,
+                    du serveur jusqu'aux stores, en avançant au rythme des retours de ses testeurs.
+                </p>
+
+                <dl class="facts">
+                    <div>
+                        <dt>Formation</dt>
+                        <dd>Holberton School, titre RNCP niveau 5 Développeur Web et Web Mobile</dd>
+                    </div>
+                    <div>
+                        <dt>Je cherche</dt>
+                        <dd>Une alternance en développement Full Stack</dd>
+                    </div>
+                    <div>
+                        <dt>En dehors du code</dt>
+                        <dd>Jeux vidéo, musique, casse-tête et séries</dd>
+                    </div>
+                </dl>
+
+                <a class="btn btn-light" href="#contact">Me contacter</a>
+            </div>
+        </section>
+
+        <!-- ================= MELODROP ================= -->
+        <section class="panel" id="melodrop" data-title="meloDrop">
+            <h2 class="section-title">meloDrop<span class="dot">.</span></h2>
+
+            <article class="feature glow">
+                <div class="feature-visual" id="feature-visual" aria-hidden="true">
+                    <div class="halo halo-1"></div>
+                    <div class="halo halo-2"></div>
+                    <img class="phone phone-left" data-depth="0.6" src="./assets/img/melodrop-profil.webp" alt="" width="348" height="730" loading="lazy">
+                    <img class="phone phone-center" data-depth="1.2" src="./assets/img/melodrop-discover.webp" alt="" width="348" height="730" loading="lazy">
+                    <img class="phone phone-right" data-depth="0.6" src="./assets/img/melodrop-actu.webp" alt="" width="400" height="839" loading="lazy">
+                </div>
+
+                <div class="feature-text">
+                    <p class="feature-lead">
+                        Une chanson par jour, choisie par quelqu'un, pas par un algorithme. Chacun dépose un son,
+                        les autres le découvrent en swipant, puis gardent ceux qui leur plaisent.
+                    </p>
+
+                    <ul class="feature-points">
+                        <li>Une API en Python avec FastAPI et MySQL, hébergée sur mon propre serveur avec Docker et Nginx.</li>
+                        <li>Une première appli Android en Kotlin, puis une version React Native publiée sur l'App Store et Google Play.</li>
+                        <li>Un tableau de bord d'administration, des badges, des notifications et des mises à jour à distance.</li>
+                        <li><span data-count="15">15</span> versions en <span data-count="17">17</span> jours après la première sortie, portées par une quarantaine de testeurs.</li>
+                    </ul>
+
+                    <ul class="tags" aria-label="Technologies utilisées">
+                        <li>FastAPI</li><li>MySQL</li><li>Alembic</li><li>Docker</li><li>Nginx</li>
+                        <li>React Native</li><li>TypeScript</li><li>Expo</li><li>Kotlin</li>
+                    </ul>
+
+                    <div class="feature-links">
+                        <a class="btn btn-light btn-small" href="https://melodrop-app.com" target="_blank" rel="noopener">Voir le site</a>
+                        <a class="btn btn-ghost btn-small" href="https://apps.apple.com/app/id6842456894" target="_blank" rel="noopener">App Store</a>
+                        <a class="btn btn-ghost btn-small" href="https://play.google.com/store/apps/details?id=com.app.melodrop" target="_blank" rel="noopener">Google Play</a>
+                        <a class="btn btn-ghost btn-small" href="https://www.youtube.com/watch?v=D7tE25X23Eg" target="_blank" rel="noopener">La vidéo</a>
+                    </div>
+
+                    <p class="feature-note">Code source privé, que je peux présenter en entretien.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- ================= PROJETS DE FORMATION ================= -->
+        <section class="panel" id="projets" data-title="Projets">
+            <h2 class="section-title">Projets de formation<span class="dot">.</span></h2>
+
+            <div class="cards">
+                <article class="card card-wide glow">
+                    <h3>HBntory</h3>
+                    <p>
+                        Une plateforme pour une chaîne de magasins fictive. Les visiteurs posent leurs questions
+                        à un chat, qui passe par un serveur MCP pour retrouver les stocks dans la base de données.
+                    </p>
+                    <ul class="tags"><li>Python</li><li>MCP</li><li>Chat IA</li></ul>
+                    <!-- Remplacer par le lien du dépôt -->
+                    <a class="card-link" href="https://github.com/Litoxam" target="_blank" rel="noopener">Voir sur GitHub</a>
+                </article>
+
+                <article class="card glow">
+                    <h3>Simple Shell</h3>
+                    <p>Un interpréteur de commandes UNIX écrit en C : il lit la ligne tapée, cherche la commande dans le PATH et l'exécute.</p>
+                    <ul class="tags"><li>C</li><li>Linux</li></ul>
+                    <!-- Remplacer par le lien du dépôt -->
+                    <a class="card-link" href="https://github.com/Litoxam" target="_blank" rel="noopener">Voir sur GitHub</a>
+                </article>
+
+                <article class="card glow">
+                    <h3>printf</h3>
+                    <p>Une réécriture de la fonction printf de la bibliothèque standard du C, avec la gestion des formats.</p>
+                    <ul class="tags"><li>C</li></ul>
+                    <!-- Remplacer par le lien du dépôt -->
+                    <a class="card-link" href="https://github.com/Litoxam" target="_blank" rel="noopener">Voir sur GitHub</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= STACK ================= -->
+        <section class="panel" id="stack" data-title="Stack">
+            <h2 class="section-title">Ma stack<span class="dot">.</span></h2>
+
+            <div class="stack-grid">
+                <div class="stack-cell">
+                    <h3>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="100" x="3.5" y="4" width="17" height="6" rx="1.5"/><rect pathLength="100" x="3.5" y="14" width="17" height="6" rx="1.5"/><path pathLength="100" d="M7 7h.01M7 17h.01"/></svg>
+                        Back-end
+                    </h3>
+                    <p>Python, FastAPI, SQLAlchemy, Alembic, C</p>
+                </div>
+
+                <div class="stack-cell">
+                    <h3>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="100" x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path pathLength="100" d="M11 18.5h2"/></svg>
+                        Mobile
+                    </h3>
+                    <p>React Native, Expo, TypeScript, Kotlin, Jetpack Compose</p>
+                </div>
+
+                <div class="stack-cell">
+                    <h3>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse pathLength="100" cx="12" cy="5.5" rx="7.5" ry="2.5"/><path pathLength="100" d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></svg>
+                        Données et serveur
+                    </h3>
+                    <p>MySQL, SQLite, Docker, Nginx, Linux</p>
+                </div>
+
+                <div class="stack-cell">
+                    <h3>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M4 7h16M4 12h10M4 17h7"/><path pathLength="100" d="M16.5 14.5l2 2 3.5-4"/></svg>
+                        Outils
+                    </h3>
+                    <p>Git, GitHub, Android Studio, PyCharm</p>
+                </div>
+            </div>
+
+            <div class="learning glow">
+                <div class="learning-head">
+                    <h3>En ce moment, j'apprends</h3>
+                    <span class="learning-bar" aria-hidden="true"><span></span></span>
+                </div>
+                <p>
+                    <strong>JavaScript</strong>, <strong>React</strong> et <strong>React Native</strong>.
+                    Je les pratique en codant des artefacts : de petites applis interactives,
+                    faites pour tester une idée ou comprendre une notion jusqu'au bout.
+                </p>
+                <ul class="tags learning-tags">
+                    <li>JavaScript</li><li>React</li><li>React Native</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section class="panel contact" id="contact" data-title="Contact">
+            <div class="contact-intro">
+                <h2 class="section-title">Contact<span class="dot">.</span></h2>
+                <p>
+                    Vous cherchez un alternant en développement Full Stack ?
+                    Écrivez-moi, je vous réponds.
+                </p>
+
+                <ul class="contact-list">
+                    <li><span>E-mail</span><a href="mailto:litobernier@gmail.com">litobernier@gmail.com</a></li>
+                    <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/maxime-bernier-dev/" target="_blank" rel="noopener">maxime-bernier-dev</a></li>
+                    <li><span>GitHub</span><a href="https://github.com/Litoxam" target="_blank" rel="noopener">Litoxam</a></li>
+                    <li><span>Medium</span><a href="https://medium.com/@litoxam" target="_blank" rel="noopener">@litoxam</a></li>
+                </ul>
+            </div>
+
+            <form class="contact-form" id="contact-form" novalidate>
+                <label>
+                    <span>Votre nom</span>
+                    <input type="text" name="name" autocomplete="name" required>
+                </label>
+                <label>
+                    <span>Votre e-mail</span>
+                    <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <label>
+                    <span>Votre message</span>
+                    <textarea name="message" rows="5" required></textarea>
+                </label>
+
+                <p class="form-error" id="form-error" role="alert" hidden></p>
+
+                <button class="btn btn-light" type="submit">Envoyer le message</button>
+                <p class="form-hint">Le message s'ouvre dans votre messagerie, prêt à partir.</p>
+            </form>
+        </section>
+
+        <!-- ================= CV ================= -->
+        <section class="panel cv" id="cv" data-title="CV">
+            <div class="cv-head">
+                <h2 class="section-title">Mon CV<span class="dot">.</span></h2>
+                <a class="btn btn-light" href="./assets/Maxime-BERNIER-Dev-Full-Stack-Java-2026.pdf" download="Maxime BERNIER - CV.pdf">Télécharger le PDF</a>
+            </div>
+
+            <object class="cv-viewer" data="./assets/Dev_Full_Stack_Maxime_Bernier_nonum.pdf#view=FitH" type="application/pdf" aria-label="CV de Maxime Bernier">
+                <p class="cv-fallback">
+                    Votre navigateur n'affiche pas le PDF ici.
+                    <a href="./assets/Dev_Full_Stack_Maxime_Bernier_nonum.pdf" target="_blank" rel="noopener">Ouvrir le CV dans un nouvel onglet</a>.
+                </p>
+            </object>
+        </section>
+
+        <!-- Aller vers une autre forme sans revenir au centre -->
+        <nav class="zoom-nav" aria-label="Autres parties">
+            <a href="#apropos">À propos</a>
+            <a href="#melodrop">meloDrop</a>
+            <a href="#projets">Projets</a>
+            <a href="#stack">Stack</a>
+            <a href="#contact">Contact</a>
+            <a href="#cv">CV</a>
+        </nav>
+    </div>
+</div>
 
 </body>
 
